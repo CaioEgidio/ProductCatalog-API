@@ -1,7 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using ProductCatalog.Application.DTOs;
-using ProductCatalog.Application.UseCases.CreateSubProduct;
-using ProductCatalog.Application.UseCases.GetSubProductsByProductId;
+using ProductCatalog.Application.Services;
 
 namespace ProductCatalog.API.Controllers;
 
@@ -9,35 +8,31 @@ namespace ProductCatalog.API.Controllers;
 [Route("subproducts")]
 public class SubProductsController : ControllerBase
 {
-    private readonly CreateSubProductHandler  _createSubProductHandler;
-    private readonly GetSubProductsByProductIdHandler _getSubProductsByProductIdHandler;
-    
-    // Recebe o Handler através da injeção de dependência.
-    public SubProductsController(CreateSubProductHandler createSubProductHandler,  GetSubProductsByProductIdHandler getSubProductsByProductIdHandler)
+    private readonly SubProductService _subProductService;
+
+    public SubProductsController(SubProductService subProductService)
     {
-        _createSubProductHandler = createSubProductHandler;
-        _getSubProductsByProductIdHandler = getSubProductsByProductIdHandler;
-        
+        _subProductService = subProductService;
     }
 
-    // Cria um novo SubProduct.
     [HttpPost]
     [Route("/products/{productId:guid}/subproducts")]
-    public IActionResult Create(Guid productId,CreateSubProductRequest request)
+    public IActionResult Create(Guid productId, CreateSubProductRequest request)
     {
         request.ProductId = productId;
-        
-        var subProduct = _createSubProductHandler.Handle(request);
+
+        var subProduct = _subProductService.Create(request);
 
         return Ok(subProduct);
     }
 
-    [HttpGet("/products/{productId:guid}/subproducts")]
-    public IActionResult GetByproductId(Guid productId)
+    [HttpGet]
+    [Route("/products/{productId:guid}/subproducts")]
+    public IActionResult GetByProductId(Guid productId)
     {
-        var subProduct = _getSubProductsByProductIdHandler.Handle(productId);
+        var subProducts = _subProductService.GetByProductId(productId);
 
-        return Ok(subProduct);
+        return Ok(subProducts);
     }
 }
 

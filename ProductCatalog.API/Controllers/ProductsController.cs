@@ -1,46 +1,32 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using ProductCatalog.Application.DTOs;
-using ProductCatalog.Application.UseCases.CreateProduct;
-using ProductCatalog.Application.UseCases.GetAllProducts;
-using ProductCatalog.Application.UseCases.GetProductById;
+using ProductCatalog.Application.Services;
 
 namespace ProductCatalog.API.Controllers;
 
-[ApiController] 
-
-[Route("products")] // defino a url base 
+[ApiController]
+[Route("products")]
 public class ProductsController : ControllerBase
 {
-    private readonly CreateProductHandler _createProductHandler;
-    private readonly GetAllProductsHandler _getAllProductsHandler;
-    private readonly GetProductByIdHandler _getProductByIdHandler;
+    private readonly ProductService _productService;
 
-    // construtor do ProductsController, 0 .NET entrega os dois Handlers automaticamente, injeção de dependencia
-    public ProductsController(
-        CreateProductHandler createProductHandler,
-        GetAllProductsHandler getAllProductsHandler,
-        GetProductByIdHandler getProductByIdHandler)
+    public ProductsController(ProductService productService)
     {
-        // Guarda os Handlers recebidos nos campos privados.
-        _createProductHandler = createProductHandler;
-        _getAllProductsHandler = getAllProductsHandler;
-        _getProductByIdHandler = getProductByIdHandler;
+        _productService = productService;
     }
-//guardo os Handlers recebidos nos campos privados da classe
-    
-    [HttpGet] // Requisição do tipo GET
+
+    [HttpGet]
     public IActionResult Get()
     {
-        // Busca todos os produtos
-        var products = _getAllProductsHandler.Handle();
+        var products = _productService.GetAll();
 
         return Ok(products);
     }
-    
+
     [HttpGet("{id}")]
-    public IActionResult GetById(Guid id) 
+    public IActionResult GetById(Guid id)
     {
-        var product = _getProductByIdHandler.Handle(id); //Controller envia o ID para Handler busca o produto no banco
+        var product = _productService.GetById(id);
 
         if (product is null)
         {
@@ -50,14 +36,12 @@ public class ProductsController : ControllerBase
         return Ok(product);
     }
 
-    [HttpPost] // Define um requisição do tipo POST 
+    [HttpPost]
     public IActionResult Create([FromBody] CreateProductRequest request)
     {
-        
-        var product = _createProductHandler.Handle(request);
+        var product = _productService.Create(request);
 
         return Ok(product);
-        
     }
 }
 

@@ -4,7 +4,7 @@ using ProductCatalog.Application.DTOs;
 using FluentValidation;
 
 namespace ProductCatalog.Application.UseCases.CreateSubProduct;
- 
+
 public class CreateSubProductHandler
 {
     private readonly ISubProductRepository _subProductRepository;
@@ -34,7 +34,7 @@ public class CreateSubProductHandler
                 string.Join(", ", validationResult.Errors.Select(x => x.ErrorMessage))
             );
         }
-
+        
         // Verifica se o produto existe no banco.
         var product = _productRepository.GetById(request.ProductId);
 
@@ -42,7 +42,7 @@ public class CreateSubProductHandler
         {
             throw new ArgumentException("Produto não encontrado");
         }
-
+        
         var subProduct = new SubProduct(request.Name,request.ProductId,request.PrecoAdicional);
         
         // Salva o subproduto no banco.

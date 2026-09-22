@@ -1,4 +1,5 @@
 ﻿using ProductCatalog.Application.Interfaces;
+using ProductCatalog.Application.Services;
 using ProductCatalog.Application.UseCases.CreateProduct;
 using ProductCatalog.Application.UseCases.CreateSubProduct;
 using ProductCatalog.Application.UseCases.CreateUser;
@@ -8,6 +9,7 @@ using ProductCatalog.Application.UseCases.GetProductById;
 using ProductCatalog.Application.UseCases.GetSubProductsByProductId;
 using ProductCatalog.Application.UseCases.GetUserById;
 using ProductCatalog.Infrastructure.Repositories;
+using ProductCatalog.Application.Services;
 
 namespace ProductCatalog.API.Extensions;
 
@@ -23,6 +25,10 @@ public static class DependencyInjectionExtensions
         services.AddScoped<GetUserByIdHandler>();
         services.AddScoped<CreateSubProductHandler>();
         services.AddScoped<GetSubProductsByProductIdHandler>();
+        services.AddScoped<UserService>();
+        services.AddScoped<SubProductService>();
+
+        services.AddScoped<ProductService>();
 
         services.AddScoped<IUserRepository, UserRepository>();
         services.AddScoped<IProductRepository, ProductRepository>();
@@ -31,3 +37,4 @@ public static class DependencyInjectionExtensions
         return services;
     }
 }
+
