@@ -9,7 +9,7 @@ using ProductCatalog.Application.UseCases.GetProductById;
 using ProductCatalog.Application.UseCases.GetSubProductsByProductId;
 using ProductCatalog.Application.UseCases.GetUserById;
 using ProductCatalog.Infrastructure.Repositories;
-using ProductCatalog.Application.Services;
+
 
 namespace ProductCatalog.API.Extensions;
 
