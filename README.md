@@ -32,8 +32,8 @@ Entre os principais objetivos estão:
     alt="Tecnologias: C#, .NET, PostgreSQL e Git"
   />
 </div>
-### Backend
 
+### Backend
 - **C#**
 - **.NET 8**
 - **ASP.NET Core**
