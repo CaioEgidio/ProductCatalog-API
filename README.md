@@ -27,11 +27,10 @@ Entre os principais objetivos estão:
 
 ## Tecnologias
 <div align="center">
-  <img alt="C#" height="50" width="50" src="https://github.com/gui-bus/TechIcons/blob/main/Dark/CSharp.svg">
-  <img alt=".NET" height="50" width="50" src="https://github.com/gui-bus/TechIcons/blob/main/Dark/dotnet.svg">
-  <img alt="PostgreSQL" height="50" width="50" src="https://github.com/gui-bus/TechIcons/blob/main/Dark/PostgreSQL.svg">
-  <img alt="Docker" height="50" width="50" src="https://github.com/gui-bus/TechIcons/blob/main/Dark/Docker.svg">
-  <img alt="Git" height="50" width="50" src="https://github.com/gui-bus/TechIcons/blob/main/Dark/GIT.svg">
+  <img
+    src="https://skillicons.dev/icons?i=cs,dotnet,postgres,git&theme=dark&perline=4"
+    alt="Tecnologias: C#, .NET, PostgreSQL e Git"
+  />
 </div>
 ### Backend
 
