@@ -26,7 +26,7 @@ Entre os principais objetivos estão:
 ---
 
 ## Tecnologias
-<div align="center">
+<div align="rightr">
   <img
     src="https://skillicons.dev/icons?i=cs,dotnet,postgres,git&theme=dark&perline=4"
     alt="Tecnologias: C#, .NET, PostgreSQL e Git"
